@@ -1,0 +1,1 @@
+-v --force --timestamp=none --sign - --entitlements /Users/nikitaabalaev/Desktop/practica2korp/NetworkAnalyzer/obj/Debug/net10.0-maccatalyst/maccatalyst-arm64/Entitlements.xcent /Users/nikitaabalaev/Desktop/practica2korp/NetworkAnalyzer/bin/Debug/net10.0-maccatalyst/maccatalyst-arm64/NetworkAnalyzer.app

@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <_PostProcessingItem Include="NetworkAnalyzer.app/Contents/MacOS/NetworkAnalyzer">
+      <IsAppExtension>false</IsAppExtension>
+      <BCSymbolMapName>NetworkAnalyzer.bcsymbolmap</BCSymbolMapName>
+      <NoDSymUtil>true</NoDSymUtil>
+      <dSYMSourcePathExists>false</dSYMSourcePathExists>
+      <NoSymbolStrip>true</NoSymbolStrip>
+      <dSYMInfoPlistRelativePath>NetworkAnalyzer.app.dSYM\Contents\Info.plist</dSYMInfoPlistRelativePath>
+      <SymbolFile>/Users/nikitaabalaev/Desktop/practica2korp/NetworkAnalyzer/obj/Debug/net10.0-maccatalyst/maccatalyst-arm64/mtouch-symbols.list</SymbolFile>
+      <DSymName>NetworkAnalyzer.app.dSYM</DSymName>
+      <SourceProjectPath>/Users/nikitaabalaev/Desktop/practica2korp/NetworkAnalyzer</SourceProjectPath>
+      <IsXPCService></IsXPCService>
+    </_PostProcessingItem>
+  </ItemGroup>
+</Project>

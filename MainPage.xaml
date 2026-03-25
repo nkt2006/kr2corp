@@ -1,0 +1,179 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NetworkAnalyzer.MainPage"
+             Title="Анализатор сетей"
+             BackgroundColor="White">
+
+    <ScrollView BackgroundColor="White">
+        <VerticalStackLayout Padding="20" Spacing="15" BackgroundColor="White">
+            
+            <!-- Секция сетевых интерфейсов -->
+            <Border Stroke="#CCCCCC" StrokeThickness="1" Padding="15" BackgroundColor="White">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10"/>
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Сетевые интерфейсы" 
+                           FontSize="18" 
+                           FontAttributes="Bold"
+                           TextColor="#2196F3"/>
+                    
+                    <CollectionView ItemsSource="{Binding NetworkInterfaces}"
+                                    SelectedItem="{Binding SelectedInterface}"
+                                    SelectionMode="Single"
+                                    HeightRequest="150">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <SwipeView>
+                                    <Grid Padding="10" BackgroundColor="White">
+                                        <VerticalStackLayout>
+                                            <Label Text="{Binding Name}" 
+                                                   FontAttributes="Bold"
+                                                   FontSize="16"
+                                                   TextColor="Black"/>
+                                            <Label Text="{Binding IpAddress}" 
+                                                   TextColor="#424242"
+                                                   FontSize="14"/>
+                                            <Label Text="{Binding OperationalStatus}" 
+                                                   TextColor="{Binding IsUp, Converter={StaticResource BoolToColorConverter}}"
+                                                   FontSize="14"/>
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </SwipeView>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                    
+                    <Border Stroke="#DDDDDD" StrokeThickness="1" Padding="10" BackgroundColor="#FAFAFA">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="5"/>
+                        </Border.StrokeShape>
+                        <Label Text="{Binding InterfaceDetails}" 
+                               LineBreakMode="WordWrap"
+                               TextColor="Black"
+                               FontSize="14"/>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+            
+            <!-- Секция анализа URL -->
+            <Border Stroke="#CCCCCC" StrokeThickness="1" Padding="15" BackgroundColor="White">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10"/>
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Анализ URL/URI" 
+                           FontSize="18" 
+                           FontAttributes="Bold"
+                           TextColor="#4CAF50"/>
+                    
+                    <Entry Placeholder="Введите URL (например, google.com)" 
+                           Text="{Binding UrlInput}"
+                           Keyboard="Url"
+                           TextColor="Black"
+                           PlaceholderColor="#999999"
+                           BackgroundColor="White"/>
+                    
+                    <Button Text="Анализировать" 
+                            Command="{Binding AnalyzeUrlCommand}"
+                            IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}"
+                            BackgroundColor="#4CAF50"
+                            TextColor="White"
+                            FontSize="16"
+                            FontAttributes="Bold"/>
+                    
+                    <ActivityIndicator IsRunning="{Binding IsBusy}" 
+                                       IsVisible="{Binding IsBusy}"
+                                       Color="#4CAF50"/>
+                    
+                    <!-- Результаты анализа URL -->
+                    <Border Stroke="#DDDDDD" StrokeThickness="1" Padding="10" BackgroundColor="#FAFAFA" IsVisible="{Binding CurrentUrlAnalysis.IsValid}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="5"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Результаты анализа:" FontAttributes="Bold" TextColor="Black" FontSize="15"/>
+                            <Label Text="{Binding CurrentUrlAnalysis.Scheme, StringFormat='Схема (протокол): {0}'}" TextColor="Black" FontSize="14"/>
+                            <Label Text="{Binding CurrentUrlAnalysis.Host, StringFormat='Хост: {0}'}" TextColor="Black" FontSize="14"/>
+                            <Label Text="{Binding CurrentUrlAnalysis.Port, StringFormat='Порт: {0}'}" TextColor="Black" FontSize="14"/>
+                            <Label Text="{Binding CurrentUrlAnalysis.Path, StringFormat='Путь: {0}'}" TextColor="Black" FontSize="14"/>
+                            <Label Text="{Binding CurrentUrlAnalysis.Query, StringFormat='Параметры запроса: {0}'}" TextColor="Black" FontSize="14"/>
+                            <Label Text="{Binding CurrentUrlAnalysis.Fragment, StringFormat='Фрагмент: {0}'}" TextColor="Black" FontSize="14"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    
+                    <!-- Результаты Ping -->
+                    <Border Stroke="#C8E6C9" StrokeThickness="1" Padding="10" BackgroundColor="#E8F5E9">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="5"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Ping:" TextColor="#1B5E20" FontSize="14" FontAttributes="Bold"/>
+                            <Label Text="{Binding PingResult}" TextColor="#1B5E20" FontSize="14"/>
+                            <Label Text="{Binding CurrentPingResult.RoundtripTimeFormatted, StringFormat='Время отклика: {0}'}"
+                                   TextColor="#1B5E20"
+                                   FontSize="13"
+                                   IsVisible="{Binding CurrentPingResult.IsSuccess}"/>
+                            <Label Text="{Binding CurrentPingResult.Status, StringFormat='Статус: {0}'}"
+                                   TextColor="#4CAF50"
+                                   FontSize="12"/>
+                            <Label Text="{Binding CurrentPingResult.ErrorMessage}"
+                                   TextColor="#F44336"
+                                   FontSize="12"
+                                   IsVisible="{Binding CurrentPingResult.IsSuccess, Converter={StaticResource InvertedBoolConverter}}"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    
+                    <!-- Результаты DNS -->
+                    <Border Stroke="#BBDEFB" StrokeThickness="1" Padding="10" BackgroundColor="#E3F2FD" IsVisible="{Binding DnsResult, Converter={StaticResource StringToBoolConverter}}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="5"/>
+                        </Border.StrokeShape>
+                        <Label Text="{Binding DnsResult}" TextColor="#0D47A1" FontSize="14" FontAttributes="Bold"/>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+            
+            <!-- История проверок -->
+            <Border Stroke="#CCCCCC" StrokeThickness="1" Padding="15" BackgroundColor="White" IsVisible="{Binding UrlHistory.Count, Converter={StaticResource CountToBoolConverter}}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10"/>
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="10">
+                    <HorizontalStackLayout HorizontalOptions="Fill">
+                        <Label Text="История проверок" 
+                               FontSize="18" 
+                               FontAttributes="Bold"
+                               TextColor="#FF9800"
+                               HorizontalOptions="StartAndExpand"/>
+                        <Button Text="Очистить" 
+                                TextColor="White"
+                                BackgroundColor="#FF5722"
+                                FontSize="12"
+                                Padding="10,5"
+                                Command="{Binding ClearHistoryCommand}"
+                                HorizontalOptions="End"/>
+                    </HorizontalStackLayout>
+                    
+                    <CollectionView ItemsSource="{Binding UrlHistory}" HeightRequest="120">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Padding="5" BackgroundColor="White">
+                                    <VerticalStackLayout>
+                                        <Label Text="{Binding Url}" FontSize="14" TextColor="Black"/>
+                                        <Label Text="{Binding CheckedAt, StringFormat='{0:dd.MM.yyyy HH:mm}'}" 
+                                               TextColor="#616161"
+                                               FontSize="12"/>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
